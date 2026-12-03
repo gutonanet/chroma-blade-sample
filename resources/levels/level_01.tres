@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LevelConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_config.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+level_id = 1
+player_moves_allowed = 10
+columns = 5
+rows = 5
+max_concurrent_slimes = 5
+fire_slimes_total = 0
+water_slimes_total = 0
+earth_slimes_total = 5
+wind_slimes_total = 0

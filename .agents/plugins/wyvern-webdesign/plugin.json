@@ -1,0 +1,12 @@
+{
+  "name": "wyvern-webdesign",
+  "displayName": "Wyvern Senpai Webdesign",
+  "version": "1.0.0",
+  "description": "Agente e diretrizes de web design estático (GitHub Pages) para os projetos do estúdio Wyvern Senpai e o hub interativo de Chroma Blade (história, tutorial, pôsteres e build Web HTML5).",
+  "author": "Wyvern Senpai",
+  "suggestedPrompts": [
+    "Crie a estrutura inicial do site estático do estúdio Wyvern Senpai em docs/",
+    "Monte a página de história, mecânicas, tutorial interativo e galeria de pôsteres de Chroma Blade",
+    "Configure o export Web HTML5 do Chroma Blade para jogar no navegador via GitHub Pages"
+  ]
+}

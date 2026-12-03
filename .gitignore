@@ -1,0 +1,6 @@
+.godot/
+android/
+export_presets.cfg
+build/
+report/
+*.import
