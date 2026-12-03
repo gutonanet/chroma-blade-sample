@@ -531,7 +531,12 @@ static func _specials_for(level_id_to_load: int) -> int:
 static func _slime_counts_for(level_id_to_load: int, attacks: int) -> Array[int]:
 	if level_id_to_load >= 1 and level_id_to_load <= AUTHORED_LEVELS:
 		return _split_slimes(AUTHORED_SLIME_TOTALS[level_id_to_load - 1])
-	var lives: int = ProgressStore.lives_cap_for(level_id_to_load)
+	var lives: int = 3 if level_id_to_load <= 5 else 5
+	var main_loop: MainLoop = Engine.get_main_loop()
+	if main_loop is SceneTree:
+		var store: Node = (main_loop as SceneTree).root.get_node_or_null("ProgressStore")
+		if store != null and store.has_method(&"lives_cap_for"):
+			lives = int(store.call(&"lives_cap_for", level_id_to_load))
 	var budget: int = attacks * maxi(1, lives)
 	var total: int = int(round(CALIBRATED_SLIME_OFFSET + CALIBRATED_SLIME_SLOPE * float(budget)))
 	return _split_slimes(maxi(4, total))

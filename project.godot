@@ -37,6 +37,7 @@ locale/fallback="en"
 ProgressStore="*res://scripts/progress_store.gd"
 LocaleManager="*res://scripts/locale_manager.gd"
 Music="*res://scripts/music.gd"
+Playtest="*res://scripts/playtest_runner.gd"
 
 [rendering]
 

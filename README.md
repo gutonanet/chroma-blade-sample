@@ -1,15 +1,18 @@
 # Chroma Blade — Godot 4.7 Sample Project
 
-Minimal playable **Godot 4.7** technical sample accompanying the Medium article about building **Chroma Blade** with Godot, data-driven combat rules, strict static typing in GDScript, and AI Agents / Rules.
+Minimal playable **Godot 4.7** technical sample accompanying the Medium article about building **Chroma Blade** with Godot, data-driven combat rules, strict static typing in GDScript, automated QA tests, and AI Agents / Rules.
 
 ## Why This Sample Is Stripped Down
 
-The full release spans 121 levels, 7 biomes, 7 bosses, multiple heroes, bonus systems, and 14 languages. To keep this public repository focused on **code architecture, Godot engineering patterns, and Agent rules/skills** rather than commercial game assets or licensed audio, this sample includes only:
+The full release spans 121 levels, 7 biomes, 7 bosses, multiple heroes, bonus systems, and 14 languages. To keep this public repository focused on **code architecture, Godot engineering patterns, automated tests, and Agent rules/skills** rather than commercial game assets or licensed audio, this sample includes only:
 
 - **AI Agent Rules, Plugins & Skills (`.agents/`):**
   - `.agents/rules/godot-pixel-puzzle.md` — strict GDScript typing, pixel-art settings, and decoupled architecture standards
   - `.agents/rules/diretor-artedchroma-blade.md` — visual art direction specs
   - `.agents/skills/` & `.agents/plugins/` — QA, release, and web showcase workflows
+- **Automated Tests (`tests/` & `scripts/playtest_runner.gd`):**
+  - `tests/test_combat_and_grid.gd` — headless domain unit test (`CombatRules`, `LevelConfig`, `GridState`, signals, Fire vs. 5 Earth Slimes)
+  - `scripts/playtest_runner.gd` — E2E `--autoplay` QA runner that plays from `start_screen` through dialogues, Stage 1 combat, Victory Trophy, and generates an HTML screenshot report under `report/`
 - **English localization (`en`)** compiled from `config/ui.csv`
 - **Opening Title Screen** (`scenes/start_screen.tscn`) — no bonus wheel or world map
 - **Stage 1 (`resources/levels/level_01.tres`)** set on the Beach with **Elaine** (dialogue) and **Alana** (combat)
@@ -29,14 +32,23 @@ The full release spans 121 levels, 7 biomes, 7 bosses, multiple heroes, bonus sy
 - **Pixel Art & Static Typing Rules (`project.godot`):**
   - `360×640` portrait viewport (`720×1280` window override) with `scale_mode="fractional"`, `Nearest` texture filtering (`default_texture_filter=0`), pixel snapping enabled, and strict explicit GDScript typing everywhere.
 
-## Running Locally
+## Running & Testing Locally
 
-1. Open the folder in **Godot 4.7+** (GL Compatibility renderer).
-2. Run headless import & scene validation from the terminal:
+1. Import assets & validate scenes headless (**Godot 4.7+**):
 
 ```bash
 godot --headless --import --path . --quit
 godot --headless --path . --scene res://scenes/beach_screen.tscn --quit
 ```
 
-3. Press **Play (`F5`)** to run from the title screen through the opening dialogue, Fire vs. Earth Slime combat, and the Victory Trophy screen.
+2. Run the **pure domain unit test** (headless):
+
+```bash
+godot --headless --path . -s res://tests/test_combat_and_grid.gd
+```
+
+3. Run the **visual E2E autoplay QA test** (generates `report/<timestamp>/index.html`):
+
+```bash
+godot --path . -- --autoplay --speed=2.0
+```
